@@ -69,6 +69,18 @@ node /path/to/artifactlens/cli.js preview .github/workflows/release.yml --step b
 
 Without strict mode, reports are informational. Input and command errors always return 2. A status of 0 does not verify the uploaded ZIP. Check the downloaded artifact separately when release correctness is critical.
 
+### Empty uploads in strict mode
+
+For an upload whose `path` is a nonexistent fictional folder such as `missing-site/`, the exit code depends on its `if-no-files-found` setting and any required archive paths:
+
+| `if-no-files-found` | `--strict` | `--strict --require index.html` |
+| --- | --- | --- |
+| `ignore` | 0 (no warning) | 1 (required file missing) |
+| `warn` | 0 (warning) | 1 (warning and missing file) |
+| `error` | 1 (no files) | 1 (no files and missing file) |
+
+A required path is checked independently of the workflow's empty-upload policy. A warning alone does not fail strict mode, but a missing required file does, even when the upload would ignore an empty selection.
+
 ## CI example
 
 If the tool is checked out in `tools/artifactlens`, insert these steps after the build, before the upload. Use a trusted checkout with Node available.
