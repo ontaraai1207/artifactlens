@@ -1,6 +1,8 @@
 # ArtifactLens
 
-**[Try a one-minute task](https://ontaraai1207.github.io/artifactlens/demo.html)** · [Share feedback](https://github.com/ontaraai1207/artifactlens/issues/new?template=feedback.yml) · [First contribution](https://github.com/ontaraai1207/artifactlens/issues/3)
+**[Try a one-minute task](https://ontaraai1207.github.io/artifactlens/demo.html)** · [Share feedback](https://github.com/ontaraai1207/artifactlens/issues/new?template=feedback.yml) · [Contribute](https://github.com/ontaraai1207/artifactlens/blob/main/CONTRIBUTING.md)
+
+Use **Archive only** and search for `theme.css`. Press Escape in the search field to see the whole archive. **Clear filters** restores all statuses and returns focus to search.
 
 Select Missing, then Archive only. Can you tell why the probe file is absent and where the stylesheet will land?
 
@@ -43,7 +45,7 @@ Review the staged files before enabling hidden files. A dedicated staging folder
 Install the command in a project with Node 22.14+ and npm. This downloads the versioned package directly from GitHub Releases.
 
 ~~~sh
-npm install --save-dev https://github.com/ontaraai1207/artifactlens/releases/download/v1.0.1/artifactlens-1.0.1.tgz
+npm install --save-dev https://github.com/ontaraai1207/artifactlens/releases/download/v1.0.2/artifactlens-1.0.2.tgz
 npx --no-install artifact-lens --help
 ~~~
 

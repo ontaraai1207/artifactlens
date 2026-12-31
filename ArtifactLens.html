@@ -333,15 +333,17 @@ footer {flex-wrap:wrap}
 <p>Action required &nbsp; · &nbsp; 57 B selected before compression</p></div>
 <svg viewBox="0 0 280 140" aria-hidden="true"><defs><pattern id="p" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#bcabff" opacity=".35"/></pattern><linearGradient id="g" x2="0.8" y2="1"><stop stop-color="#d4cdff"/><stop offset="1" stop-color="#7051f2"/></linearGradient></defs><rect width="280" height="140" fill="url(#p)"/><g stroke="#aa98ff" stroke-linejoin="round"><path d="M56 92l84-36 84 36-84 37z" fill="#372876"/><path d="M56 70l84-36 84 36-84 37z" fill="#6041ce"/><path d="M56 48l84-36 84 36-84 37z" fill="url(#g)"/></g><path d="M120 48l14 7 27-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></section>
 <section class="metrics" aria-label="Filter by status"><button class="metric Included" data-filter="Included" aria-pressed="false"><i></i>Included<b>2</b></button><button class="metric Hidden" data-filter="Hidden" aria-pressed="false"><i></i>Hidden<b>1</b></button><button class="metric Excluded" data-filter="Excluded" aria-pressed="false"><i></i>Excluded<b>1</b></button><button class="metric Missing" data-filter="Missing" aria-pressed="false"><i></i>Missing<b>1</b></button></section>
-<div class="bar"><button data-filter="All" aria-pressed="true">All rows</button><button data-filter="Archive" aria-pressed="false">Archive only</button><input type="search" placeholder="Search files or paths" aria-label="Search files or paths"><output aria-live="polite"></output></div>
+<div class="bar"><button data-filter="All" aria-pressed="true">All rows</button><button data-filter="Archive" aria-pressed="false">Archive only</button><input type="search" placeholder="Search files or paths" aria-label="Search files or paths"><button id="reset" disabled>Clear filters</button><output aria-live="polite"></output></div>
 <article><div class="head"><div><small>build:2 &nbsp; / &nbsp; actions/upload-artifact@v7</small><h2>website</h2></div><div class="facts">Archive root · site   /   57 B</div></div><details><summary>Upload rules</summary><pre>site/
 !site/**/*.map</pre>Include hidden files · false</details><div class="scroll"><table><thead><tr><th>Status</th><th>Workspace path</th><th>Artifact path</th><th>Reason</th><th>Size</th></tr></thead><tbody><tr data-status="Missing"><td><span class="pill Missing">Missing</span></td><td><code>site/.well-known/probe.txt</code></td><td><code>.well-known/probe.txt</code></td><td>Skipped by the default dotfile rule</td><td>—</td></tr><tr data-status="Included"><td><span class="pill Included">Included</span></td><td><code>site/assets/theme.css</code></td><td><code>assets/theme.css</code></td><td>Matched site/</td><td>22 B</td></tr><tr data-status="Included"><td><span class="pill Included">Included</span></td><td><code>site/index.html</code></td><td><code>index.html</code></td><td>Matched site/</td><td>35 B</td></tr><tr data-status="Hidden"><td><span class="pill Hidden">Hidden</span></td><td><code>site/.well-known/probe.txt</code></td><td><code>—</code></td><td>Skipped by the default dotfile rule</td><td>8 B</td></tr><tr data-status="Excluded"><td><span class="pill Excluded">Excluded</span></td><td><code>site/assets/debug.map</code></td><td><code>—</code></td><td>Excluded by !site/**/*.map</td><td>5 B</td></tr></tbody></table></div><p class="empty" hidden>No matches for this filter.</p></article>
 <aside><b>Reading this report</b><p>Missing counts unmet requirements. The same file can also appear as hidden or excluded. Check the artifact path against the name your next job needs. Review hidden files individually before changing upload rules.</p><p>This is a snapshot of local files. Conditions, build commands and remote runners are not executed. Reports contain paths and workflow patterns.</p></aside>
-<footer>ArtifactLens &nbsp; / &nbsp; 1.0.1 <a href="https://github.com/ontaraai1207/artifactlens/issues/new?template=feedback.yml" target="_blank" rel="noreferrer">Share feedback ↗</a> <a href="https://github.com/ontaraai1207/artifactlens/issues/3" target="_blank" rel="noreferrer">First issue ↗</a> <a href="https://github.com/ontaraai1207/artifactlens" rel="noreferrer">View source ↗</a></footer></main>
+<footer>ArtifactLens &nbsp; / &nbsp; 1.0.2 <a href="https://github.com/ontaraai1207/artifactlens/issues/new?template=feedback.yml" target="_blank" rel="noreferrer">Share feedback ↗</a> <a href="https://github.com/ontaraai1207/artifactlens/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contribute ↗</a> <a href="https://github.com/ontaraai1207/artifactlens" rel="noreferrer">View source ↗</a></footer></main>
 <script>const filters = [...document.querySelectorAll("[data-filter]")];
 const input = document.querySelector("input");
+const reset = document.querySelector("#reset");
 let active = "All";
 function update() {
+  reset.disabled = active === "All" && !input.value;
   let n = 0;
   const query = input.value.trim().toLowerCase();
   document.body.classList.toggle("archive", active === "Archive");
@@ -379,6 +381,19 @@ for (const b of filters)
     update();
   };
 input.oninput = update;
+reset.onclick = () => {
+  active = "All";
+  input.value = "";
+  update();
+  input.focus();
+};
+input.onkeydown = (event) => {
+  if (event.key === "Escape" && input.value && !event.isComposing) {
+    event.preventDefault();
+    input.value = "";
+    update();
+  }
+};
 const theme = document.querySelector("#theme");
 theme.onclick = () => {
   theme.textContent = document.body.classList.toggle("light")

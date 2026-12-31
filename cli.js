@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { preview } from "./lens.js";
 import { dashboard, summary } from "./report.js";
 const help = [
-  "ArtifactLens 1.0.1 · Local GitHub Actions upload preview",
+  "ArtifactLens 1.0.2 · Local GitHub Actions upload preview",
   "Usage: artifact-lens preview WORKFLOW [options]",
   "  --root DIR       Directory containing the build (default: current directory)",
   "  --step JOB:N     Only this upload (one-based index among all job steps)",

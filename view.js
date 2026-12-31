@@ -1,7 +1,9 @@
 const filters = [...document.querySelectorAll("[data-filter]")];
 const input = document.querySelector("input");
+const reset = document.querySelector("#reset");
 let active = "All";
 function update() {
+  reset.disabled = active === "All" && !input.value;
   let n = 0;
   const query = input.value.trim().toLowerCase();
   document.body.classList.toggle("archive", active === "Archive");
@@ -39,6 +41,19 @@ for (const b of filters)
     update();
   };
 input.oninput = update;
+reset.onclick = () => {
+  active = "All";
+  input.value = "";
+  update();
+  input.focus();
+};
+input.onkeydown = (event) => {
+  if (event.key === "Escape" && input.value && !event.isComposing) {
+    event.preventDefault();
+    input.value = "";
+    update();
+  }
+};
 const theme = document.querySelector("#theme");
 theme.onclick = () => {
   theme.textContent = document.body.classList.toggle("light")

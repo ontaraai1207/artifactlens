@@ -42,10 +42,10 @@ jobs:
       - name: Smoke test the installable CLI
         run: |
           npm pack
-          npm install --prefix "$RUNNER_TEMP/installed" --ignore-scripts "./artifactlens-1.0.1.tgz"
+          npm install --prefix "$RUNNER_TEMP/installed" --ignore-scripts "./artifactlens-1.0.2.tgz"
           "$RUNNER_TEMP/installed/node_modules/.bin/artifact-lens" --help
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish ArtifactLens v1.0.1'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish ArtifactLens v1.0.2'
     needs: verify
     runs-on: ubuntu-latest
     permissions:
@@ -63,5 +63,7 @@ jobs:
         run: |
           cp ArtifactLens.html ArtifactLens-Demo.html
           npm pack --ignore-scripts
-          sha256sum artifactlens-1.0.1.tgz > SHA256SUMS
-          gh release create v1.0.1 artifactlens-1.0.1.tgz SHA256SUMS ArtifactLens-Demo.html --target "$GITHUB_SHA" --title "ArtifactLens v1.0.1" --notes-file RELEASE.md
+          sha256sum artifactlens-1.0.2.tgz ArtifactLens-Demo.html > SHA256SUMS
+          sha256sum --check SHA256SUMS
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh release create v1.0.2 artifactlens-1.0.2.tgz SHA256SUMS ArtifactLens-Demo.html --target "$GITHUB_SHA" --title "ArtifactLens v1.0.2" --notes-file RELEASE.md
