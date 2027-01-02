@@ -6,7 +6,7 @@
 
 ## Your first pull request
 
-1. Read [the keyboard filter test task](https://github.com/ontaraai1207/artifactlens/issues/6) or browse [open starter issues](https://github.com/ontaraai1207/artifactlens/issues?q=is%3Aopen+label%3A%22good+first+issue%22). Check the comments before starting.
+1. [Share a sample result](https://github.com/ontaraai1207/artifactlens/issues/4) or compare a preview with a downloaded artifact. If the paths differ, reduce the case to a fictional file tree, the upload step and one expected archive path. [Check existing issues](https://github.com/ontaraai1207/artifactlens/issues) before coding.
 2. Fork the repository and create a branch. Use Node 24 and run `npm ci` followed by `npm test`.
 3. Make one focused change and add a regression test. Keep processing local. Run `npm run refresh-demo` to recreate both checked-in reports from the fictional site.
 4. For UI changes, run `npx playwright install chromium` and `npm run browser`. Check keyboard navigation and narrow screens. Review screenshot changes before committing.
