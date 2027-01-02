@@ -206,6 +206,61 @@ test("Archive only distinguishes an empty selection from a search miss", async (
   assert.equal(hidden.hidden, true);
   dom.window.close();
 });
+test("Escape clears search without losing Archive only; Clear filters resets both", async () => {
+  const { preview } = await import("./lens.js");
+  const steps = [
+    "example/site/",
+    "example/site/.well-known/",
+    "example/site/assets/\n!example/site/assets/**",
+  ].map((path, i) => ({
+    uses: "actions/upload-artifact@v7",
+    with: { name: `upload-${i}`, path },
+  }));
+  const report = await preview(stringify({ jobs: { build: { steps } } }));
+  const dom = new JSDOM(dashboard(report), { runScripts: "dangerously" });
+  const d = dom.window.document;
+  const input = d.querySelector("input");
+  const archiveBtn = d.querySelector('[data-filter="Archive"]');
+  const allBtn = d.querySelector('[data-filter="All"]');
+  const resetBtn = d.querySelector("#reset");
+  const output = d.querySelector("output");
+  const allRows = [...d.querySelectorAll("tbody tr")];
+  const archiveRows = allRows.filter((r) => r.dataset.status === "Included");
+  assert.ok(archiveRows.length > 0 && archiveRows.length < allRows.length);
+  const archiveLabel =
+    archiveRows.length === 1 ? "1 row" : `${archiveRows.length} rows`;
+  const allLabel = allRows.length === 1 ? "1 row" : `${allRows.length} rows`;
+
+  archiveBtn.click();
+  assert.equal(output.textContent, archiveLabel);
+  input.value = "not-in-this-report";
+  input.dispatchEvent(new dom.window.Event("input"));
+  assert.equal(output.textContent, "0 rows");
+
+  input.dispatchEvent(
+    new dom.window.KeyboardEvent("keydown", {
+      key: "Escape",
+      bubbles: true,
+      cancelable: true,
+    }),
+  );
+  assert.equal(input.value, "");
+  assert.equal(archiveBtn.getAttribute("aria-pressed"), "true");
+  assert.equal(allBtn.getAttribute("aria-pressed"), "false");
+  assert.equal(output.textContent, archiveLabel);
+  assert.deepEqual(
+    allRows.filter((r) => !r.hidden),
+    archiveRows,
+  );
+
+  resetBtn.click();
+  assert.equal(allBtn.getAttribute("aria-pressed"), "true");
+  assert.equal(archiveBtn.getAttribute("aria-pressed"), "false");
+  assert.equal(resetBtn.disabled, true);
+  assert.equal(output.textContent, allLabel);
+  assert.equal(d.activeElement, input);
+  dom.window.close();
+});
 test("offline dashboard filters, search, escaping and theme", () => {
   const r = fixture("out", { name: "<img src=x>" });
   const dom = new JSDOM(dashboard(r), { runScripts: "dangerously" });
