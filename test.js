@@ -237,13 +237,30 @@ test("Escape clears search without losing Archive only; Clear filters resets bot
   input.dispatchEvent(new dom.window.Event("input"));
   assert.equal(output.textContent, "0 rows");
 
-  input.dispatchEvent(
-    new dom.window.KeyboardEvent("keydown", {
-      key: "Escape",
-      bubbles: true,
-      cancelable: true,
-    }),
+  const composingEscape = new dom.window.KeyboardEvent("keydown", {
+    key: "Escape",
+    bubbles: true,
+    cancelable: true,
+    isComposing: true,
+  });
+  input.dispatchEvent(composingEscape);
+  assert.equal(composingEscape.defaultPrevented, false);
+  assert.equal(input.value, "not-in-this-report");
+  assert.equal(archiveBtn.getAttribute("aria-pressed"), "true");
+  assert.equal(allBtn.getAttribute("aria-pressed"), "false");
+  assert.equal(output.textContent, "0 rows");
+  assert.deepEqual(
+    allRows.filter((r) => !r.hidden),
+    [],
   );
+
+  const escape = new dom.window.KeyboardEvent("keydown", {
+    key: "Escape",
+    bubbles: true,
+    cancelable: true,
+  });
+  input.dispatchEvent(escape);
+  assert.equal(escape.defaultPrevented, true);
   assert.equal(input.value, "");
   assert.equal(archiveBtn.getAttribute("aria-pressed"), "true");
   assert.equal(allBtn.getAttribute("aria-pressed"), "false");
